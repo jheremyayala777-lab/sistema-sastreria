@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>Sastrería | Registro de trabajos</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">✂</div>
+    <div><strong>Sastrería</strong><small>Registro de clientes y trabajos</small></div>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">CONTROL DEL TALLER</p><h1>Registro de trabajos</h1><p class="muted">Administra tus clientes y fechas de entrega en un solo lugar.</p></div>
+      <div class="summary"><span>Pedidos registrados</span><strong id="order-count">0</strong></div>
+    </section>
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="orders">Pedidos</button>
+      <button class="tab" data-tab="clients">Clientes</button>
+    </nav>
+    <section id="orders-panel" class="panel">
+      <div class="section-heading"><div><h2>Pedidos</h2><p class="muted">Consulta los trabajos y sus fechas de entrega.</p></div><button class="primary" id="show-order-form">+ Nuevo pedido</button></div>
+      <form id="order-form" class="form-card hidden">
+        <h3>Registrar pedido</h3>
+        <div class="form-grid">
+          <label>Cliente<select id="order-client" required><option value="">Selecciona un cliente</option></select></label>
+          <label>Prenda o trabajo<input id="garment" required placeholder="Ej. Pantalón, saco, basta"></label>
+          <label>Fecha de recepción<input id="received-date" type="date" required></label>
+          <label>Fecha de entrega<input id="delivery-date" type="date" required></label>
+          <label>Hora de entrega<input id="delivery-time" type="time"></label>
+          <label>Precio total (S/) <input id="total" type="number" min="0" step="0.01" required></label>
+          <label>Adelanto (S/) <input id="advance" type="number" min="0" step="0.01" value="0" required></label>
+          <label class="full">Descripción del trabajo<textarea id="description" rows="2" placeholder="Detalles que debe recordar el sastre"></textarea></label>
+          <label class="full">Medidas (opcional)<textarea id="measurements" rows="2" placeholder="Ej. cintura, manga, largo..."></textarea></label>
+        </div>
+        <p id="order-error" class="error" role="alert"></p>
+        <div class="form-actions"><button type="button" class="secondary" id="cancel-order">Cancelar</button><button class="primary" type="submit">Guardar pedido</button></div>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Trabajo</th><th>Entrega</th><th>Total</th><th>Saldo</th><th>Estado</th></tr></thead><tbody id="orders-list"><tr><td colspan="6" class="empty">Todavía no hay pedidos registrados.</td></tr></tbody></table></div>
+    </section>
+    <section id="clients-panel" class="panel hidden">
+      <div class="section-heading"><div><h2>Clientes</h2><p class="muted">Guarda los datos de las personas que solicitan trabajos.</p></div></div>
+      <form id="client-form" class="form-card">
+        <h3>Nuevo cliente</h3>
+        <div class="form-grid">
+          <label>Nombre y apellido<input id="client-name" required minlength="2" placeholder="Nombre del cliente"></label>
+          <label>Celular<input id="client-phone" required placeholder="Número de contacto"></label>
+          <label class="full">Dirección (opcional)<input id="client-address" placeholder="Dirección del cliente"></label>
+        </div>
+        <p id="client-error" class="error" role="alert"></p>
+        <div class="form-actions"><button class="primary" type="submit">Guardar cliente</button></div>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Celular</th><th>Dirección</th></tr></thead><tbody id="clients-list"><tr><td colspan="3" class="empty">Todavía no hay clientes registrados.</td></tr></tbody></table></div>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
